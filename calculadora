@@ -1,0 +1,56 @@
+def calculadora_alavancagem():
+    print("""
+    **************************************
+    *  CALCULADORA DE ALAVANCAGEM FINANCEIRA  *
+    **************************************
+    * Cálculo de lucro em operações com margem e alavancagem *
+    """)
+
+    while True:
+        try:
+            # Entrada de dados
+            valor_ativo = float(input("\nValor inicial do ativo: "))
+            valor_investido = float(input("Quantidade de dinheiro investido em dólares US$: "))
+            alavancagem = float(input("Valor da alavancagem (ex: 5 para 5x): "))
+            preco_alvo = float(input("Preço alvo do ativo: "))
+
+            # Cálculos
+            #capital_necessario = valor_ativo / alavancagem
+            #margem_requerida = capital_necessario * (margem / 100)
+
+            # Verificação se a margem é suficiente
+            #if margem_requerida > capital_necessario:
+            #    print("\nAVISO: Margem insuficiente para a alavancagem desejada!")
+            #    continue
+
+            quantidade_contratos = valor_investido*alavancagem / valor_ativo
+            variacao_percentual = ((preco_alvo - valor_ativo) / valor_ativo) * 100
+            lucro = (preco_alvo - valor_ativo) * quantidade_contratos
+
+            # Resultados
+            print("\n" + "=" * 50)
+            print(f"RESULTADOS DA OPERAÇÃO ALAVANCADA ({alavancagem}x)")
+            print("=" * 50)
+            #print(f"Capital necessário: R$ {capital_necessario:.2f}")
+            #print(f"Margem requerida ({margem}%): R$ {margem_requerida:.2f}")
+            print(f"Quantidade de contratos: {quantidade_contratos:,.4f}")
+            print(f"Variação percentual: {variacao_percentual:,.2f}%")
+            print(f"LUCRO ESTIMADO: US$ {lucro:,.2f}")
+            print(f"LUCRO ESTIMADO EM REAIS: R$ {lucro*5.5:,.2f}")
+            print("=" * 50)
+
+            # Continuar ou sair
+            continuar = input("\nDeseja fazer outro cálculo? (s/n): ").lower()
+            if continuar != 's':
+                print("\nObrigado por usar a calculadora de alavancagem!")
+                break
+
+        except ValueError:
+            print("Erro: Insira valores numéricos válidos.")
+        except ZeroDivisionError:
+            print("Erro: A alavancagem não pode ser zero.")
+
+
+# Iniciar a calculadora
+if __name__ == "__main__":
+    calculadora_alavancagem()
